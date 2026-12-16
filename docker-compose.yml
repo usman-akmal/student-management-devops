@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      STUDENT_DATABASE: /data/students.db
+    volumes:
+      - student_data:/data
+    restart: always
+
+volumes:
+  student_data:

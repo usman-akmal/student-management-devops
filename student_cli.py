@@ -17,16 +17,16 @@ def parse_json_object(value):
     return result
 
 
-def parse_index(value):
+def parse_student_id(value):
     try:
-        index = int(value)
+        student_id = int(value)
     except ValueError as exc:
-        raise argparse.ArgumentTypeError("Index must be a non-negative integer.") from exc
+        raise argparse.ArgumentTypeError("Student ID must be a positive integer.") from exc
 
-    if index < 0:
-        raise argparse.ArgumentTypeError("Index must be a non-negative integer.")
+    if student_id < 1:
+        raise argparse.ArgumentTypeError("Student ID must be a positive integer.")
 
-    return index
+    return student_id
 
 
 def print_response(body, search_term=None, field=None):
@@ -107,11 +107,11 @@ def main():
     )
 
     update_parser = commands.add_parser("update", help="Replace a student record")
-    update_parser.add_argument("index", type=parse_index, help="Zero-based list index")
+    update_parser.add_argument("student_id", type=parse_student_id, help="Student ID")
     update_parser.add_argument("--data", required=True, type=parse_json_object)
 
     delete_parser = commands.add_parser("delete", help="Delete a student")
-    delete_parser.add_argument("index", type=parse_index, help="Zero-based list index")
+    delete_parser.add_argument("student_id", type=parse_student_id, help="Student ID")
 
     args = parser.parse_args()
 
@@ -129,9 +129,9 @@ def main():
         return send_request(args.server, "POST", "/students", args.data)
     if args.command == "update":
         return send_request(
-            args.server, "PUT", f"/students/{args.index}", args.data
+            args.server, "PUT", f"/students/{args.student_id}", args.data
         )
-    return send_request(args.server, "DELETE", f"/students/{args.index}")
+    return send_request(args.server, "DELETE", f"/students/{args.student_id}")
 
 
 if __name__ == "__main__":
