@@ -37,6 +37,11 @@ def close_db(_error):
         database.close()
 
 
+@app.route("/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
 def student_from_row(row):
     student = json.loads(row["data"])
     student["id"] = row["id"]

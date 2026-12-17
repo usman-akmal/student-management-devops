@@ -22,6 +22,7 @@ By default, the database is `students.db` in the project directory. Set
 | `POST` | `/students` | Add a student; JSON must contain a non-empty `name` |
 | `PUT` | `/students/<id>` | Replace a student's data |
 | `DELETE` | `/students/<id>` | Delete a student |
+| `GET` | `/health` | Report API health for monitoring and container checks |
 
 Example:
 

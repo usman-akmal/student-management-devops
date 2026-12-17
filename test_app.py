@@ -10,6 +10,13 @@ def client(tmp_path):
         yield test_client
 
 
+def test_health_endpoint(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json == {"status": "ok"}
+
+
 def test_add_student(client):
     response = client.post("/students", json={"name": "Ali"})
     assert response.status_code == 201
